@@ -29,6 +29,14 @@ Diseño y opero plataformas de datos reproducibles sobre Kubernetes: aprovisiona
 
 ---
 
+## Actividad reciente (últimos 90 días)
+
+<!-- STATS:START -->
+_Pendiente de la primera ejecución de GitHub Actions._
+<!-- STATS:END -->
+
+---
+
 ## Repositorios y código
 
 La mayor parte de mi trabajo activo vive en repositorios privados (infraestructura, pipelines CI/CD, pruebas de caja negra y `mk-learning`). El historial de contribuciones refleja ese trabajo diario; las decisiones técnicas, diagramas de arquitectura y servicios en operación están documentados públicamente en **[blog.tatocraxz.com](https://blog.tatocraxz.com)**.
