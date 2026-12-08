@@ -30,7 +30,47 @@ flowchart LR
 ## Deployed Platform & Verified Activity
 
 <!-- STATS:START -->
-_Pending first GitHub Actions run._
+> Automatically updated by GitHub Actions (2026-12-08 UTC · 35 ArgoCD apps · 16 deployed services detected · 2,440 commits across 15 active repos in the last 90 days, private included with no repo names exposed).
+
+### Deployed Services (detected from GitOps manifests & source trees)
+
+| Layer | Service (technical write-up) | Operational role | Artifacts |
+|---|---|---|---:|
+| Infra & GitOps | [Kubernetes (k3s)](https://blog.tatocraxz.com/services/kubernetes-k3s/) | 3-node cluster, ResourceQuotas, NetworkPolicies, and PodSecurity | 35 |
+| Infra & GitOps | [ArgoCD (GitOps)](https://blog.tatocraxz.com/services/argocd-gitops/) | Declarative app-of-apps deployment and self-healing sync | 41 |
+| Storage | [Rook-Ceph (S3)](https://blog.tatocraxz.com/services/ceph-rook/) | Distributed S3 with IAM, STS, encryption, and Object Lock | 18 |
+| Security | [HashiCorp Vault](https://blog.tatocraxz.com/services/vault/) | Dynamic secrets and Ceph encryption (zero secrets in Git) | 15 |
+| Security | [Authentik (SSO/MFA)](https://blog.tatocraxz.com/services/authentik-sso/) | OIDC identity, MFA, and blueprints as code | 26 |
+| Security | [Cloudflare Tunnel/Access](https://blog.tatocraxz.com/services/cloudflare/) | Zero open router ports, Access policies, and WAF | 5 |
+| Lakehouse | [Apache Spark / Connect](https://blog.tatocraxz.com/services/apache-spark/) | Distributed processing with ephemeral executors on k3s | 9 |
+| Lakehouse | [Apache Iceberg & Nessie](https://blog.tatocraxz.com/services/project-nessie/) | ACID tables and Git-like branching catalog with CEL rules | 17 |
+| Lakehouse | [Trino](https://blog.tatocraxz.com/services/trino/) | Federated SQL engine with query audit and column-level lineage | 14 |
+| BI & Analytics | [Apache Superset](https://blog.tatocraxz.com/services/superset/) | Gold-layer business dashboards over Trino + SSO | 8 |
+| Streaming | [Redpanda (Kafka)](https://blog.tatocraxz.com/services/redpanda-streaming/) | Kafka-compatible real-time event ingestion | 10 |
+| Orchestration | [Apache Airflow](https://blog.tatocraxz.com/services/apache-airflow/) | KubernetesExecutor DAGs with one isolated pod per task | 6 |
+| Governance | [OpenMetadata](https://blog.tatocraxz.com/services/openmetadata/) | Data catalog, PII tags, and automated column-level lineage | 16 |
+| MLOps | [MLflow & MLServer](https://blog.tatocraxz.com/services/mlflow-mlserver/) | Model registry on Ceph S3 and REST inference serving | 9 |
+| CI/CD | [Jenkins & CI/CD](https://blog.tatocraxz.com/services/jenkins-cicd/) | Pipelines as code (lint, SAST, Trivy scans, and E2E suites) | 13 |
+| Observability | [Prometheus & Grafana](https://blog.tatocraxz.com/services/prometheus-grafana/) | Cluster metrics, dashboards, and promtool-validated alerts | 21 |
+
+### Activity & Real Technology Stack (last 90 days)
+
+```text
+By technical area (2,440 commits)
+Data Platforms, Lakehouse & APIs         █████████████░░░░░░░   62.5 %  (1,526)
+Kubernetes, GitOps & Observability       █████░░░░░░░░░░░░░░░   26.1 %  (638)
+Portfolio, Diagrams & Documentation      ██░░░░░░░░░░░░░░░░░░    8.3 %  (202)
+CI/CD & End-to-End Testing               █░░░░░░░░░░░░░░░░░░░    3.0 %  (74)
+
+By real technology (1,377 source files across active repos)
+Python (Spark / Django / Ops)            ███████████░░░░░░░░░   56.4 %  (777)
+TypeScript / Next.js                     █████░░░░░░░░░░░░░░░   26.0 %  (358)
+Kubernetes / GitOps (YAML)               ███░░░░░░░░░░░░░░░░░   13.1 %  (180)
+Bash / Shell                             █░░░░░░░░░░░░░░░░░░░    1.9 %  (26)
+Docker                                   █░░░░░░░░░░░░░░░░░░░    1.3 %  (18)
+CI/CD (Jenkins / Actions)                █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
+Observability (Grafana/Prom)             █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
+```
 <!-- STATS:END -->
 
 ---
