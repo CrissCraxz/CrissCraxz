@@ -10,40 +10,47 @@ I design and operate reproducible data platforms on Kubernetes: declarative prov
 
 ## Deployed Architecture
 
+### 1. Proxmox VE & Kubernetes (3 Nodes)
+
 ```mermaid
-flowchart TD
-  subgraph Delivery["CI/CD & GitOps Delivery"]
-    GH["GitHub (Source Code & GitOps Manifests)"]
-    CI["Jenkins CI/CD (Lint, SAST, Trivy, E2E) & GitHub Actions"]
-    Argo["ArgoCD (GitOps App-of-Apps)"]
-    GH --> CI
-    GH --> Argo
+flowchart LR
+  subgraph N1["Proxmox Node 1 · Control"]
+    Dev["dev-lab (LXC): Terraform · Git · Ops"]
+    CP["k3s Control-Plane (VM): ArgoCD · Vault · RBAC"]
+    Dev -->|"Terraform"| CP
   end
-
-  subgraph Edge["Zero-Trust Ingress"]
-    CF["Cloudflare Tunnel & Access · Authentik SSO/MFA"]
+  subgraph N2["Proxmox Node 2 · GPU"]
+    GPU["k3s GPU Worker (LXC): Jenkins · Spark · ML · GPU"]
   end
-
-  subgraph DockerHost["Docker Server (Isolated from k3s)"]
-    Reg["Private Container Registry (Digest-Pinned Images)"]
-    Web["Web & API Apps (Django, Next.js, Traefik, Static Portfolio)"]
+  subgraph N3["Proxmox Node 3 · Data"]
+    DockerSrv["Docker Server (LXC): Private Registry · Web Apps"]
+    Data["k3s Data Worker (VM): Rook-Ceph S3 · Lakehouse"]
+    DockerSrv -->|"images"| Data
   end
+  CP -.->|"k3s cluster"| GPU -.->|"k3s cluster"| Data
+```
 
-  subgraph K8s["Kubernetes (k3s · 3 Nodes on Proxmox + Terraform)"]
-    Core["Workloads & Isolated Sandboxes · HashiCorp Vault"]
-    Lake["Rook-Ceph (S3 IAM/STS) · Apache Iceberg · Project Nessie"]
-    Engines["Spark Connect · Trino · Redpanda · Airflow · Superset · MLflow"]
-    Gov["OpenMetadata · Prometheus & Grafana"]
-    Core --> Lake --> Engines
-    Core --> Gov
-  end
+### 2. CI/CD, Docker Server Registry & ArgoCD GitOps
 
-  CI -->|"push scanned images"| Reg
-  CI -->|"deploy & run E2E"| Web
-  Reg -->|"pull images"| Core
-  Argo -->|"reconcile manifests"| Core
-  CF -->|"HTTPS tunnel (no open ports)"| Web
-  CF -->|"OIDC/MFA protected"| Core
+```mermaid
+flowchart LR
+  GH["GitHub: Source · GitOps · Actions"] -->|"CI trigger"| Jenkins["Jenkins CI/CD: Lint · SAST · Trivy · E2E"]
+  GH -->|"GitOps"| Argo["ArgoCD: App-of-Apps (35 apps)"]
+  Jenkins -->|"push scanned images"| Reg["Docker Server: Private Registry & Web"]
+  Reg -->|"pull digest-pinned images"| K3s["Kubernetes (k3s): 3-Node Cluster"]
+  Argo -->|"reconcile manifests"| K3s
+```
+
+### 3. Data Platform, Apps & Governance
+
+```mermaid
+flowchart LR
+  Edge["Cloudflare & Authentik: Tunnel · Access · OIDC/MFA"] -->|"auth"| Plat["Kubernetes & Vault: Sandboxes · Secrets"]
+  Plat -->|"S3"| Lake["Rook-Ceph · Iceberg · Nessie"]
+  Plat -->|"audit & metrics"| Gov["OpenMetadata · Prometheus · Grafana"]
+  Plat -->|"run"| Eng["Spark · Trino · Redpanda · Airflow"]
+  Lake -->|"tables"| Eng
+  Eng -->|"gold"| BI["Superset · MLflow · MLServer"]
 ```
 
 ## What I Build & Operate
