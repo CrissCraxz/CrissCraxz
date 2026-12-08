@@ -1,4 +1,4 @@
-"""Pruebas unitarias para detección de servicios desplegados, áreas, tecnologías y privacidad."""
+"""Unit tests for deployed services mapping, technical areas, technologies, and privacy."""
 import datetime as dt
 import pathlib
 import sys
@@ -18,8 +18,8 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertEqual(update_stats.classify_path("jobs/deploy/job.yaml"), "CI/CD (Jenkins / Actions)")
         self.assertEqual(update_stats.classify_path(".github/workflows/ci.yml"), "CI/CD (Jenkins / Actions)")
         self.assertEqual(update_stats.classify_path("terraform/main.tf"), "Terraform (HCL)")
-        self.assertEqual(update_stats.classify_path("grafana/dashboards/k3s.json"), "Observabilidad (Grafana/Prom)")
-        self.assertEqual(update_stats.classify_path("prometheus/rules/alerts.yaml"), "Observabilidad (Grafana/Prom)")
+        self.assertEqual(update_stats.classify_path("grafana/dashboards/k3s.json"), "Observability (Grafana/Prom)")
+        self.assertEqual(update_stats.classify_path("prometheus/rules/alerts.yaml"), "Observability (Grafana/Prom)")
         self.assertEqual(update_stats.classify_path("models/gold.sql"), "SQL / dbt")
         self.assertEqual(update_stats.classify_path("scripts/deploy.sh"), "Bash / Shell")
         self.assertEqual(update_stats.classify_path("src/app.tsx"), "TypeScript / Next.js")
@@ -28,7 +28,7 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertIsNone(update_stats.classify_path("web/node_modules/pkg/index.ts"))
         self.assertIsNone(update_stats.classify_path("web/package-lock.json"))
 
-    def test_deployed_services_and_metrics_render_with_zero_leaks(self):
+    def test_deployed_services_and_metrics_render_in_english_with_zero_leaks(self):
         ref_now = dt.datetime(2026, 12, 8, 22, 0, 0, tzinfo=dt.UTC)
         private_names = ["secret-k8s-infra", "secret-data-lakehouse", "secret-docs-site"]
 
@@ -83,7 +83,7 @@ class UpdateStatsTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmpdir:
             readme = pathlib.Path(tmpdir) / "README.md"
-            readme.write_text("# Perfil\n\n<!-- STATS:START -->\nviejo\n<!-- STATS:END -->\n", encoding="utf-8")
+            readme.write_text("# Profile\n\n<!-- STATS:START -->\nold\n<!-- STATS:END -->\n", encoding="utf-8")
             c1, f1, s1, r1 = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
             first = readme.read_text(encoding="utf-8")
             c2, f2, s2, r2 = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
@@ -92,14 +92,16 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertEqual((c1, f1, s1, r1), (10, 20, 17, 3))
         self.assertEqual((c2, f2, s2, r2), (10, 20, 17, 3))
         self.assertEqual(first, second)
-        self.assertIn("9 apps ArgoCD", first)
-        self.assertIn("17 servicios desplegados detectados", first)
+        self.assertIn("9 ArgoCD apps", first)
+        self.assertIn("17 deployed services detected", first)
         self.assertIn("https://blog.tatocraxz.com/services/kubernetes-k3s/", first)
         self.assertIn("https://blog.tatocraxz.com/services/ceph-rook/", first)
-        self.assertIn("https://blog.tatocraxz.com/services/project-nessie/", first)
-        self.assertIn("https://blog.tatocraxz.com/services/openmetadata/", first)
-        self.assertIn("Por área técnica (10 commits)", first)
-        self.assertIn("Por tecnología real (20 archivos fuente en repos activos)", first)
+        self.assertIn("By technical area (10 commits)", first)
+        self.assertIn("Data Platforms, Lakehouse & APIs", first)
+        self.assertIn("Kubernetes, GitOps & Observability", first)
+        self.assertIn("By real technology (20 source files across active repos)", first)
+        self.assertIn("Observability (Grafana/Prom)", first)
+        self.assertNotIn("HTML", first)
         for hidden in private_names:
             self.assertNotIn(hidden, first)
 

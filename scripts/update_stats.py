@@ -1,4 +1,4 @@
-"""Actualiza el bloque STATS del README con el mapa real de servicios desplegados, áreas y tecnologías."""
+"""Updates the README STATS block with real deployed services, technical areas, and git-tree technologies."""
 from __future__ import annotations
 
 import datetime as dt
@@ -38,22 +38,22 @@ OBS_PARTS = frozenset({"grafana", "dashboards", "prometheus", "alerts", "alertin
 INFRA_FILE_EXTS = (".yaml", ".yml", ".py", ".tf", ".tfvars", ".sh", ".sql", ".sqlx", ".json")
 
 TOPIC_TO_AREA = {
-    "area-k8s": "Kubernetes, GitOps & Observabilidad",
-    "area-data": "Plataformas de Datos, Lakehouse & APIs",
-    "area-ci": "CI/CD & Pruebas E2E",
-    "area-docs": "Portafolio, Diagramas & Documentación",
+    "area-k8s": "Kubernetes, GitOps & Observability",
+    "area-data": "Data Platforms, Lakehouse & APIs",
+    "area-ci": "CI/CD & End-to-End Testing",
+    "area-docs": "Portfolio, Diagrams & Documentation",
 }
 
 TECH_TO_AREA = {
-    "Kubernetes / GitOps (YAML)": "Kubernetes, GitOps & Observabilidad",
-    "Terraform (HCL)": "Kubernetes, GitOps & Observabilidad",
-    "Observabilidad (Grafana/Prom)": "Kubernetes, GitOps & Observabilidad",
-    "Bash / Shell": "Kubernetes, GitOps & Observabilidad",
-    "Docker": "Kubernetes, GitOps & Observabilidad",
-    "CI/CD (Jenkins / Actions)": "CI/CD & Pruebas E2E",
-    "TypeScript / Next.js": "Portafolio, Diagramas & Documentación",
-    "Python (Spark / Django / Ops)": "Plataformas de Datos, Lakehouse & APIs",
-    "SQL / dbt": "Plataformas de Datos, Lakehouse & APIs",
+    "Kubernetes / GitOps (YAML)": "Kubernetes, GitOps & Observability",
+    "Terraform (HCL)": "Kubernetes, GitOps & Observability",
+    "Observability (Grafana/Prom)": "Kubernetes, GitOps & Observability",
+    "Bash / Shell": "Kubernetes, GitOps & Observability",
+    "Docker": "Kubernetes, GitOps & Observability",
+    "CI/CD (Jenkins / Actions)": "CI/CD & End-to-End Testing",
+    "TypeScript / Next.js": "Portfolio, Diagrams & Documentation",
+    "Python (Spark / Django / Ops)": "Data Platforms, Lakehouse & APIs",
+    "SQL / dbt": "Data Platforms, Lakehouse & APIs",
 }
 
 EXT_TO_TECH = {
@@ -71,23 +71,23 @@ EXT_TO_TECH = {
 }
 
 DEPLOYED_SERVICES: tuple[tuple[str, str, str, str, tuple[str, ...]], ...] = (
-    ("Kubernetes (k3s)", "kubernetes-k3s", "Infra & GitOps", "Clúster 3 nodos, cuotas, NetworkPolicy y PodSecurity", ("k3s", "admission.yaml", "namespace.yaml", "rbac.yaml", "descheduler", "image-prepuller", "kustomization.yaml")),
-    ("ArgoCD (GitOps)", "argocd-gitops", "Infra & GitOps", "Despliegue declarativo app-of-apps y auto-reconciliación", ("argocd", "-app.yaml", "root-app.yaml", "projects.yaml")),
-    ("Rook-Ceph (S3)", "ceph-rook", "Almacenamiento", "S3 distribuido con IAM, STS, cifrado y Object Lock", ("rook-ceph", "ceph")),
-    ("HashiCorp Vault", "vault", "Seguridad", "Secretos dinámicos y cifrado (cero secretos en Git)", ("vault",)),
-    ("Authentik (SSO/MFA)", "authentik-sso", "Seguridad", "Identidad OIDC, MFA y blueprints como código", ("authentik", "auth-blueprint")),
-    ("Cloudflare Tunnel/Access", "cloudflare", "Seguridad", "Publicación sin puertos abiertos, Access y WAF", ("cloudflare", "tunnel")),
-    ("Apache Spark / Connect", "apache-spark", "Lakehouse", "Procesamiento distribuido con ejecutores efímeros en k3s", ("spark",)),
-    ("Apache Iceberg & Nessie", "project-nessie", "Lakehouse", "Tablas ACID y catálogo con ramas tipo Git y reglas CEL", ("nessie", "iceberg")),
-    ("Trino", "trino", "Lakehouse", "Motor SQL federado con auditoría y linaje por columna", ("trino",)),
-    ("Apache Superset", "superset", "BI & Analítica", "Dashboards sobre tablas oro vía Trino + SSO", ("superset",)),
-    ("Redpanda (Kafka)", "redpanda-streaming", "Streaming", "Ingesta en tiempo real compatible con Kafka", ("redpanda", "stream-replay", "replay.py")),
-    ("Apache Airflow", "apache-airflow", "Orquestación", "DAGs en Kubernetes con un pod aislado por tarea", ("airflow",)),
-    ("dbt & Great Expectations", "dbt-gx", "Calidad & SQL", "Transformaciones SQL versionadas y contratos de calidad", ("dbt", "great_expectations", "/gx/", "gx_", "gx.")),
-    ("OpenMetadata", "openmetadata", "Gobierno", "Catálogo, etiquetas PII y linaje automático por columna", ("openmetadata", "omd")),
-    ("MLflow & MLServer", "mlflow-mlserver", "MLOps", "Registro de modelos en Ceph y serving como API", ("mlflow", "mlserver", "nvidia")),
-    ("Jenkins & CI/CD", "jenkins-cicd", "CI/CD", "Pipelines como código (lint, SAST, Trivy y pruebas E2E)", ("jenkins", "jenkinsfile", "job.yaml", ".github/workflows")),
-    ("Prometheus & Grafana", "prometheus-grafana", "Observabilidad", "Métricas del clúster, dashboards y alertas con promtool", ("prometheus", "grafana", "dashboards", "alerts", "alerting")),
+    ("Kubernetes (k3s)", "kubernetes-k3s", "Infra & GitOps", "3-node cluster, ResourceQuotas, NetworkPolicies, and PodSecurity", ("k3s", "admission.yaml", "namespace.yaml", "rbac.yaml", "descheduler", "image-prepuller", "kustomization.yaml")),
+    ("ArgoCD (GitOps)", "argocd-gitops", "Infra & GitOps", "Declarative app-of-apps deployment and self-healing sync", ("argocd", "-app.yaml", "root-app.yaml", "projects.yaml")),
+    ("Rook-Ceph (S3)", "ceph-rook", "Storage", "Distributed S3 with IAM, STS, encryption, and Object Lock", ("rook-ceph", "ceph")),
+    ("HashiCorp Vault", "vault", "Security", "Dynamic secrets and Ceph encryption (zero secrets in Git)", ("vault",)),
+    ("Authentik (SSO/MFA)", "authentik-sso", "Security", "OIDC identity, MFA, and blueprints as code", ("authentik", "auth-blueprint")),
+    ("Cloudflare Tunnel/Access", "cloudflare", "Security", "Zero open router ports, Access policies, and WAF", ("cloudflare", "tunnel")),
+    ("Apache Spark / Connect", "apache-spark", "Lakehouse", "Distributed processing with ephemeral executors on k3s", ("spark",)),
+    ("Apache Iceberg & Nessie", "project-nessie", "Lakehouse", "ACID tables and Git-like branching catalog with CEL rules", ("nessie", "iceberg")),
+    ("Trino", "trino", "Lakehouse", "Federated SQL engine with query audit and column-level lineage", ("trino",)),
+    ("Apache Superset", "superset", "BI & Analytics", "Gold-layer business dashboards over Trino + SSO", ("superset",)),
+    ("Redpanda (Kafka)", "redpanda-streaming", "Streaming", "Kafka-compatible real-time event ingestion", ("redpanda", "stream-replay", "replay.py")),
+    ("Apache Airflow", "apache-airflow", "Orchestration", "KubernetesExecutor DAGs with one isolated pod per task", ("airflow",)),
+    ("dbt & Great Expectations", "dbt-gx", "Quality & SQL", "Versioned SQL transforms and automated data quality contracts", ("dbt", "great_expectations", "/gx/", "gx_", "gx.")),
+    ("OpenMetadata", "openmetadata", "Governance", "Data catalog, PII tags, and automated column-level lineage", ("openmetadata", "omd")),
+    ("MLflow & MLServer", "mlflow-mlserver", "MLOps", "Model registry on Ceph S3 and REST inference serving", ("mlflow", "mlserver", "nvidia")),
+    ("Jenkins & CI/CD", "jenkins-cicd", "CI/CD", "Pipelines as code (lint, SAST, Trivy scans, and E2E suites)", ("jenkins", "jenkinsfile", "job.yaml", ".github/workflows")),
+    ("Prometheus & Grafana", "prometheus-grafana", "Observability", "Cluster metrics, dashboards, and promtool-validated alerts", ("prometheus", "grafana", "dashboards", "alerts", "alerting")),
 )
 
 
@@ -158,7 +158,7 @@ def is_ops_or_code_path(rel_path: str) -> bool:
 
 
 def classify_path(rel_path: str) -> str | None:
-    """Clasifica una ruta del repo en su tecnología real, ignorando artefactos generados."""
+    """Classifies a repository file path into its real technology, ignoring generated artifacts."""
     if is_ignored_path(rel_path):
         return None
     p = pathlib.PurePosixPath(rel_path)
@@ -172,7 +172,7 @@ def classify_path(rel_path: str) -> str | None:
     if ext in (".tf", ".tfvars"):
         return "Terraform (HCL)"
     if ext in (".yaml", ".yml", ".json") and any(part in OBS_PARTS for part in parts_low):
-        return "Observabilidad (Grafana/Prom)"
+        return "Observability (Grafana/Prom)"
     return EXT_TO_TECH.get(ext)
 
 
@@ -205,8 +205,8 @@ def classify_area(topics: list[str], repo_techs: dict[str, int]) -> str:
             return mapped
     if repo_techs:
         top_tech = max(repo_techs.items(), key=lambda kv: (kv[1], kv[0]))[0]
-        return TECH_TO_AREA.get(top_tech, "Plataformas de Datos, Lakehouse & APIs")
-    return "Plataformas de Datos, Lakehouse & APIs"
+        return TECH_TO_AREA.get(top_tech, "Data Platforms, Lakehouse & APIs")
+    return "Data Platforms, Lakehouse & APIs"
 
 
 def detect_services(rel_path: str, service_counts: dict[str, int]) -> None:
@@ -224,8 +224,7 @@ def render_bars(items: dict[str, int], total: int, width: int = 20) -> list[str]
         pct = (count / total * 100.0) if total else 0.0
         filled = max(1 if pct > 0 else 0, round(pct / 100 * width))
         bar = "█" * filled + "░" * (width - filled)
-        cnt_fmt = f"{count:,}".replace(",", " ")
-        lines.append(f"{label:<40} {bar}  {pct:5.1f} %  ({cnt_fmt})")
+        lines.append(f"{label:<40} {bar}  {pct:5.1f} %  ({count:,})")
     return lines
 
 
@@ -239,16 +238,14 @@ def build_block(
 ) -> str:
     total_commits = sum(area_commits.values())
     total_files = sum(tech_counts.values())
-    commits_fmt = f"{total_commits:,}".replace(",", " ")
-    files_fmt = f"{total_files:,}".replace(",", " ")
     detected_rows = [svc for svc in DEPLOYED_SERVICES if service_counts.get(svc[0], 0) > 0]
 
     lines = [
-        f"> Actualizado automáticamente por GitHub Actions ({today} UTC · {argocd_apps} apps ArgoCD · {len(detected_rows)} servicios desplegados detectados · {commits_fmt} commits en {active_repos} repos activos últimos {WINDOW_DAYS} días, privados incluidos sin exponer nombres).",
+        f"> Automatically updated by GitHub Actions ({today} UTC · {argocd_apps} ArgoCD apps · {len(detected_rows)} deployed services detected · {total_commits:,} commits across {active_repos} active repos in the last {WINDOW_DAYS} days, private included with no repo names exposed).",
         "",
-        "### Servicios desplegados (detectados en GitOps y código)",
+        "### Deployed Services (detected from GitOps manifests & source trees)",
         "",
-        "| Capa | Servicio (ficha técnica) | Qué resuelve en operación | Artefactos |",
+        "| Layer | Service (technical write-up) | Operational role | Artifacts |",
         "|---|---|---|---:|",
     ]
     for name, slug, layer, summary, _tokens in detected_rows:
@@ -257,13 +254,13 @@ def build_block(
 
     lines.extend([
         "",
-        f"### Actividad y tecnologías reales (últimos {WINDOW_DAYS} días)",
+        f"### Activity & Real Technology Stack (last {WINDOW_DAYS} days)",
         "",
         "```text",
-        f"Por área técnica ({commits_fmt} commits)",
+        f"By technical area ({total_commits:,} commits)",
         *render_bars(area_commits, total_commits),
         "",
-        f"Por tecnología real ({files_fmt} archivos fuente en repos activos)",
+        f"By real technology ({total_files:,} source files across active repos)",
         *render_bars(tech_counts, total_files),
         "```",
     ])
@@ -277,7 +274,7 @@ def update_readme_content(
     getter: Callable[[str, str], Any] = gh_get,
     now: dt.datetime | None = None,
 ) -> tuple[int, int, int, int]:
-    """Recalcula servicios desplegados, áreas y tecnologías reales y reemplaza el bloque STATS."""
+    """Computes deployed services, technical areas, and git-tree technologies, updating STATS."""
     ref_now = now or dt.datetime.now(dt.UTC)
     since_iso = (ref_now - dt.timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     owner_lower = owner.strip().lower()
@@ -327,7 +324,7 @@ def update_readme_content(
     text = readme_path.read_text(encoding="utf-8")
     pattern = re.compile(rf"{re.escape(START_MARK)}.*?{re.escape(END_MARK)}", re.DOTALL)
     if not pattern.search(text):
-        raise ValueError("No se encontraron los marcadores STATS en README.md.")
+        raise ValueError("Missing STATS markers in README.md.")
 
     updated = pattern.sub(f"{START_MARK}\n{block}\n{END_MARK}", text, count=1)
     readme_path.write_text(updated, encoding="utf-8")
@@ -338,11 +335,11 @@ def main() -> int:
     token = os.environ.get("PROFILE_STATS_TOKEN", "").strip()
     owner = os.environ.get("GH_OWNER", "").strip()
     if not token:
-        print("Falta la variable PROFILE_STATS_TOKEN.", file=sys.stderr)
+        print("Missing PROFILE_STATS_TOKEN environment variable.", file=sys.stderr)
         return 1
 
     commits, files, services, repos = update_readme_content(pathlib.Path("README.md"), token, owner=owner)
-    print(f"OK: {commits} commits, {files} archivos y {services} servicios en {repos} repos activos.")
+    print(f"OK: {commits} commits, {files} files, {services} services across {repos} active repos.")
     return 0
 
 
