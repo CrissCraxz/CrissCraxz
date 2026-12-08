@@ -32,7 +32,21 @@ Diseño y opero plataformas de datos reproducibles sobre Kubernetes: aprovisiona
 ## Actividad reciente (últimos 90 días)
 
 <!-- STATS:START -->
-_Pendiente de la primera ejecución de GitHub Actions._
+> Actualizado automáticamente por GitHub Actions (2026-12-08 UTC · ventana 90 días · solo totales agregados, incluye repos privados).
+
+```text
+Por área técnica (2 440 commits)
+Plataformas de Datos, Lakehouse & APIs   ██████████████████░░   91.4 %
+Portafolio, Diagramas & Documentación    ██░░░░░░░░░░░░░░░░░░    8.6 %
+
+Por lenguaje (repos activos)
+Python                                   █████████░░░░░░░░░░░   44.9 %
+HTML                                     ████████░░░░░░░░░░░░   38.0 %
+TypeScript                               ███░░░░░░░░░░░░░░░░░   15.7 %
+Shell                                    █░░░░░░░░░░░░░░░░░░░    0.6 %
+CSS                                      █░░░░░░░░░░░░░░░░░░░    0.3 %
+Otros                                    █░░░░░░░░░░░░░░░░░░░    0.5 %
+```
 <!-- STATS:END -->
 
 ---
