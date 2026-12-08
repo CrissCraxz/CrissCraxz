@@ -36,8 +36,10 @@ Diseño y opero plataformas de datos reproducibles sobre Kubernetes: aprovisiona
 
 ```text
 Por área técnica (2 440 commits)
-Plataformas de Datos, Lakehouse & APIs   ██████████████████░░   91.4 %
+Plataformas de Datos, Lakehouse & APIs   ████████████░░░░░░░░   62.2 %
+Kubernetes, GitOps & Observabilidad      █████░░░░░░░░░░░░░░░   26.1 %
 Portafolio, Diagramas & Documentación    ██░░░░░░░░░░░░░░░░░░    8.6 %
+CI/CD & Pruebas E2E                      █░░░░░░░░░░░░░░░░░░░    3.0 %
 
 Por lenguaje (repos activos)
 Python                                   █████████░░░░░░░░░░░   44.9 %
