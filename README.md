@@ -32,16 +32,23 @@ Diseño y opero plataformas de datos reproducibles sobre Kubernetes: aprovisiona
 ## Actividad reciente (últimos 90 días)
 
 <!-- STATS:START -->
-> Actualizado automáticamente por GitHub Actions (2026-12-08 UTC · últimos 90 días · 2 440 commits en repos activos, privados incluidos).
+> Actualizado automáticamente por GitHub Actions (2026-12-08 UTC · ventana 90 días · incluye repos privados, sin exponer nombres).
 
 ```text
-Tecnologías en repos activos (1 374 archivos fuente)
-Python                         ███████████░░░░░░░░░   56.6 %  (777)
-TypeScript / Next.js           █████░░░░░░░░░░░░░░░   26.1 %  (358)
-Kubernetes / GitOps (YAML)     ███░░░░░░░░░░░░░░░░░   13.5 %  (186)
-Bash / Shell                   █░░░░░░░░░░░░░░░░░░░    1.9 %  (26)
-Docker                         █░░░░░░░░░░░░░░░░░░░    1.3 %  (18)
-Jenkins / CI                   █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
+Por área técnica (2 440 commits)
+Plataformas de Datos, Lakehouse & APIs   █████████████░░░░░░░   62.5 %  (1 526)
+Kubernetes, GitOps & Observabilidad      █████░░░░░░░░░░░░░░░   26.1 %  (638)
+Portafolio, Diagramas & Documentación    ██░░░░░░░░░░░░░░░░░░    8.3 %  (202)
+CI/CD & Pruebas E2E                      █░░░░░░░░░░░░░░░░░░░    3.0 %  (74)
+
+Por tecnología real (1 377 archivos fuente en repos activos)
+Python (Spark / Django / Ops)            ███████████░░░░░░░░░   56.4 %  (777)
+TypeScript / Next.js                     █████░░░░░░░░░░░░░░░   26.0 %  (358)
+Kubernetes / GitOps (YAML)               ███░░░░░░░░░░░░░░░░░   13.1 %  (180)
+Bash / Shell                             █░░░░░░░░░░░░░░░░░░░    1.9 %  (26)
+Docker                                   █░░░░░░░░░░░░░░░░░░░    1.3 %  (18)
+CI/CD (Jenkins / Actions)                █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
+Observabilidad (Grafana/Prom)            █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
 ```
 <!-- STATS:END -->
 
