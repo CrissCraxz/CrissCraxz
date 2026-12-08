@@ -1,4 +1,4 @@
-"""Pruebas unitarias para áreas técnicas (commits), tecnologías reales (árbol git) y privacidad."""
+"""Pruebas unitarias para detección de servicios desplegados, áreas, tecnologías y privacidad."""
 import datetime as dt
 import pathlib
 import sys
@@ -28,9 +28,9 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertIsNone(update_stats.classify_path("web/node_modules/pkg/index.ts"))
         self.assertIsNone(update_stats.classify_path("web/package-lock.json"))
 
-    def test_both_sections_render_idempotently_with_zero_repo_leak(self):
+    def test_deployed_services_and_metrics_render_with_zero_leaks(self):
         ref_now = dt.datetime(2026, 12, 8, 22, 0, 0, tzinfo=dt.UTC)
-        private_names = ["secret-k8s-infra", "secret-data-lakehouse", "secret-ci-runner"]
+        private_names = ["secret-k8s-infra", "secret-data-lakehouse", "secret-docs-site"]
 
         def fake_get(path: str, _token: str):
             if path.startswith("/user/repos"):
@@ -38,65 +38,68 @@ class UpdateStatsTests(unittest.TestCase):
                     {"name": "CrissCraxz", "full_name": "CrissCraxz/CrissCraxz", "default_branch": "main", "pushed_at": "2026-12-08T10:00:00Z", "archived": False, "fork": False, "topics": []},
                     {"name": "secret-k8s-infra", "full_name": "CrissCraxz/secret-k8s-infra", "default_branch": "main", "pushed_at": "2026-12-07T10:00:00Z", "archived": False, "fork": False, "topics": []},
                     {"name": "secret-data-lakehouse", "full_name": "CrissCraxz/secret-data-lakehouse", "default_branch": "main", "pushed_at": "2026-12-08T10:00:00Z", "archived": False, "fork": False, "topics": ["area-data"]},
-                    {"name": "secret-ci-runner", "full_name": "CrissCraxz/secret-ci-runner", "default_branch": "main", "pushed_at": "2026-12-05T10:00:00Z", "archived": False, "fork": False, "topics": ["area-ci"]},
+                    {"name": "secret-docs-site", "full_name": "CrissCraxz/secret-docs-site", "default_branch": "main", "pushed_at": "2026-12-08T10:00:00Z", "archived": False, "fork": False, "topics": ["area-docs"]},
                 ]
             if "/commits?" in path:
                 if "secret-k8s-infra" in path:
                     return [{}, {}, {}]
                 if "secret-data-lakehouse" in path:
                     return [{}, {}, {}, {}, {}]
-                if "secret-ci-runner" in path:
+                if "secret-docs-site" in path:
                     return [{}, {}]
                 return []
             if "/git/trees/" in path:
                 if "secret-k8s-infra" in path:
                     return {"tree": [
-                        {"type": "blob", "path": "infra/nessie.yaml"},
-                        {"type": "blob", "path": "infra/rbac.yaml"},
-                        {"type": "blob", "path": "terraform/main.tf"},
+                        {"type": "blob", "path": "infrastructure/apps/argocd-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/rook-ceph-cluster-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/vault-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/authentik-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/nessie-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/trino-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/openmetadata-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/prometheus-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/apps/jenkins-app.yaml"},
+                        {"type": "blob", "path": "infrastructure/mklrnng/admission.yaml"},
+                        {"type": "blob", "path": "infrastructure/cloudflare/tunnel.yaml"},
                         {"type": "blob", "path": "grafana/dashboards/k3s.json"},
-                        {"type": "blob", "path": "scripts/sync.sh"},
-                        {"type": "blob", "path": "diagrams/arch.html"},
                     ]}
                 if "secret-data-lakehouse" in path:
                     return {"tree": [
-                        {"type": "blob", "path": "src/pipeline.py"},
-                        {"type": "blob", "path": "Dockerfile"},
-                        {"type": "blob", "path": "docker-compose.yml"},
-                        {"type": "blob", "path": "dbt/model.sql"},
-                        {"type": "blob", "path": "web/page.tsx"},
-                        {"type": "blob", "path": "web/node_modules/a.ts"},
+                        {"type": "blob", "path": "backend/spark_runner.py"},
+                        {"type": "blob", "path": "backend/gx/plata.py"},
+                        {"type": "blob", "path": "dbt/models/oro.sql"},
+                        {"type": "blob", "path": "streaming/redpanda.py"},
+                        {"type": "blob", "path": "dags/airflow_pipeline.py"},
+                        {"type": "blob", "path": "ml/mlflow_train.py"},
+                        {"type": "blob", "path": "bi/superset_sync.py"},
                     ]}
-                if "secret-ci-runner" in path:
+                if "secret-docs-site" in path:
                     return {"tree": [
-                        {"type": "blob", "path": "ci/Jenkinsfile"},
-                        {"type": "blob", "path": "jobs/deploy/job.yaml"},
-                        {"type": "blob", "path": ".github/workflows/ci.yml"},
+                        {"type": "blob", "path": "web/src/data/services.ts"},
+                        {"type": "blob", "path": "web/public/img/spark.png"},
                     ]}
             return {}
 
         with tempfile.TemporaryDirectory() as tmpdir:
             readme = pathlib.Path(tmpdir) / "README.md"
             readme.write_text("# Perfil\n\n<!-- STATS:START -->\nviejo\n<!-- STATS:END -->\n", encoding="utf-8")
-            tot_c, tot_f, active = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
+            c1, f1, s1, r1 = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
             first = readme.read_text(encoding="utf-8")
-            tot_c2, tot_f2, active2 = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
+            c2, f2, s2, r2 = update_stats.update_readme_content(readme, "tok", owner="CrissCraxz", getter=fake_get, now=ref_now)
             second = readme.read_text(encoding="utf-8")
 
-        self.assertEqual((tot_c, tot_f, active), (10, 13, 3))
-        self.assertEqual((tot_c2, tot_f2, active2), (10, 13, 3))
+        self.assertEqual((c1, f1, s1, r1), (10, 20, 17, 3))
+        self.assertEqual((c2, f2, s2, r2), (10, 20, 17, 3))
         self.assertEqual(first, second)
+        self.assertIn("9 apps ArgoCD", first)
+        self.assertIn("17 servicios desplegados detectados", first)
+        self.assertIn("https://blog.tatocraxz.com/services/kubernetes-k3s/", first)
+        self.assertIn("https://blog.tatocraxz.com/services/ceph-rook/", first)
+        self.assertIn("https://blog.tatocraxz.com/services/project-nessie/", first)
+        self.assertIn("https://blog.tatocraxz.com/services/openmetadata/", first)
         self.assertIn("Por área técnica (10 commits)", first)
-        self.assertIn("Plataformas de Datos, Lakehouse & APIs", first)
-        self.assertIn("Kubernetes, GitOps & Observabilidad", first)
-        self.assertIn("CI/CD & Pruebas E2E", first)
-        self.assertIn("Por tecnología real (13 archivos fuente en repos activos)", first)
-        self.assertIn("Observabilidad (Grafana/Prom)", first)
-        self.assertIn("CI/CD (Jenkins / Actions)", first)
-        self.assertIn("Docker", first)
-        self.assertIn("Terraform (HCL)", first)
-        self.assertIn("SQL / dbt", first)
-        self.assertNotIn("HTML", first)
+        self.assertIn("Por tecnología real (20 archivos fuente en repos activos)", first)
         for hidden in private_names:
             self.assertNotIn(hidden, first)
 

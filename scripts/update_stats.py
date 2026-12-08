@@ -1,4 +1,4 @@
-"""Actualiza el bloque STATS del README con áreas técnicas (commits) y tecnologías reales (árbol git)."""
+"""Actualiza el bloque STATS del README con el mapa real de servicios desplegados, áreas y tecnologías."""
 from __future__ import annotations
 
 import datetime as dt
@@ -17,6 +17,7 @@ API = "https://api.github.com"
 START_MARK = "<!-- STATS:START -->"
 END_MARK = "<!-- STATS:END -->"
 WINDOW_DAYS = 90
+SERVICE_BASE_URL = "https://blog.tatocraxz.com/services"
 
 SKIP_DIRS = frozenset({
     "node_modules",
@@ -34,6 +35,7 @@ SKIP_DIRS = frozenset({
 })
 
 OBS_PARTS = frozenset({"grafana", "dashboards", "prometheus", "alerts", "alerting", "rules"})
+INFRA_FILE_EXTS = (".yaml", ".yml", ".py", ".tf", ".tfvars", ".sh", ".sql", ".sqlx", ".json")
 
 TOPIC_TO_AREA = {
     "area-k8s": "Kubernetes, GitOps & Observabilidad",
@@ -67,6 +69,26 @@ EXT_TO_TECH = {
     ".sqlx": "SQL / dbt",
     ".sh": "Bash / Shell",
 }
+
+DEPLOYED_SERVICES: tuple[tuple[str, str, str, str, tuple[str, ...]], ...] = (
+    ("Kubernetes (k3s)", "kubernetes-k3s", "Infra & GitOps", "Clúster 3 nodos, cuotas, NetworkPolicy y PodSecurity", ("k3s", "admission.yaml", "namespace.yaml", "rbac.yaml", "descheduler", "image-prepuller", "kustomization.yaml")),
+    ("ArgoCD (GitOps)", "argocd-gitops", "Infra & GitOps", "Despliegue declarativo app-of-apps y auto-reconciliación", ("argocd", "-app.yaml", "root-app.yaml", "projects.yaml")),
+    ("Rook-Ceph (S3)", "ceph-rook", "Almacenamiento", "S3 distribuido con IAM, STS, cifrado y Object Lock", ("rook-ceph", "ceph")),
+    ("HashiCorp Vault", "vault", "Seguridad", "Secretos dinámicos y cifrado (cero secretos en Git)", ("vault",)),
+    ("Authentik (SSO/MFA)", "authentik-sso", "Seguridad", "Identidad OIDC, MFA y blueprints como código", ("authentik", "auth-blueprint")),
+    ("Cloudflare Tunnel/Access", "cloudflare", "Seguridad", "Publicación sin puertos abiertos, Access y WAF", ("cloudflare", "tunnel")),
+    ("Apache Spark / Connect", "apache-spark", "Lakehouse", "Procesamiento distribuido con ejecutores efímeros en k3s", ("spark",)),
+    ("Apache Iceberg & Nessie", "project-nessie", "Lakehouse", "Tablas ACID y catálogo con ramas tipo Git y reglas CEL", ("nessie", "iceberg")),
+    ("Trino", "trino", "Lakehouse", "Motor SQL federado con auditoría y linaje por columna", ("trino",)),
+    ("Apache Superset", "superset", "BI & Analítica", "Dashboards sobre tablas oro vía Trino + SSO", ("superset",)),
+    ("Redpanda (Kafka)", "redpanda-streaming", "Streaming", "Ingesta en tiempo real compatible con Kafka", ("redpanda", "stream-replay", "replay.py")),
+    ("Apache Airflow", "apache-airflow", "Orquestación", "DAGs en Kubernetes con un pod aislado por tarea", ("airflow",)),
+    ("dbt & Great Expectations", "dbt-gx", "Calidad & SQL", "Transformaciones SQL versionadas y contratos de calidad", ("dbt", "great_expectations", "/gx/", "gx_", "gx.")),
+    ("OpenMetadata", "openmetadata", "Gobierno", "Catálogo, etiquetas PII y linaje automático por columna", ("openmetadata", "omd")),
+    ("MLflow & MLServer", "mlflow-mlserver", "MLOps", "Registro de modelos en Ceph y serving como API", ("mlflow", "mlserver", "nvidia")),
+    ("Jenkins & CI/CD", "jenkins-cicd", "CI/CD", "Pipelines como código (lint, SAST, Trivy y pruebas E2E)", ("jenkins", "jenkinsfile", "job.yaml", ".github/workflows")),
+    ("Prometheus & Grafana", "prometheus-grafana", "Observabilidad", "Métricas del clúster, dashboards y alertas con promtool", ("prometheus", "grafana", "dashboards", "alerts", "alerting")),
+)
 
 
 def gh_get(path: str, token: str) -> Any:
@@ -118,15 +140,30 @@ def count_recent_commits(
     return total
 
 
+def is_ignored_path(rel_path: str) -> bool:
+    p = pathlib.PurePosixPath(rel_path)
+    if any(part in SKIP_DIRS for part in p.parts):
+        return True
+    low = p.name.lower()
+    return low == "package-lock.json" or low.endswith((".min.js", ".min.css"))
+
+
+def is_ops_or_code_path(rel_path: str) -> bool:
+    if is_ignored_path(rel_path):
+        return False
+    low = pathlib.PurePosixPath(rel_path).name.lower()
+    if low.startswith(("dockerfile", "docker-compose", "jenkinsfile")) or low.endswith(".dockerfile"):
+        return True
+    return low.endswith(INFRA_FILE_EXTS)
+
+
 def classify_path(rel_path: str) -> str | None:
     """Clasifica una ruta del repo en su tecnología real, ignorando artefactos generados."""
+    if is_ignored_path(rel_path):
+        return None
     p = pathlib.PurePosixPath(rel_path)
     parts_low = [part.lower() for part in p.parts]
-    if any(part in SKIP_DIRS for part in p.parts):
-        return None
     low = p.name.lower()
-    if low == "package-lock.json" or low.endswith((".min.js", ".min.css")):
-        return None
     if low.startswith(("dockerfile", "docker-compose")) or low.endswith(".dockerfile"):
         return "Docker"
     if low.startswith("jenkinsfile") or low == "job.yaml" or ".github/workflows/" in rel_path.lower():
@@ -172,6 +209,13 @@ def classify_area(topics: list[str], repo_techs: dict[str, int]) -> str:
     return "Plataformas de Datos, Lakehouse & APIs"
 
 
+def detect_services(rel_path: str, service_counts: dict[str, int]) -> None:
+    low = rel_path.lower()
+    for name, _slug, _layer, _summary, tokens in DEPLOYED_SERVICES:
+        if any(tok in low for tok in tokens):
+            service_counts[name] = service_counts.get(name, 0) + 1
+
+
 def render_bars(items: dict[str, int], total: int, width: int = 20) -> list[str]:
     lines: list[str] = []
     for label, count in sorted(items.items(), key=lambda kv: (-kv[1], kv[0])):
@@ -185,14 +229,35 @@ def render_bars(items: dict[str, int], total: int, width: int = 20) -> list[str]
     return lines
 
 
-def build_block(area_commits: dict[str, int], tech_counts: dict[str, int], today: str) -> str:
+def build_block(
+    area_commits: dict[str, int],
+    tech_counts: dict[str, int],
+    service_counts: dict[str, int],
+    argocd_apps: int,
+    active_repos: int,
+    today: str,
+) -> str:
     total_commits = sum(area_commits.values())
     total_files = sum(tech_counts.values())
     commits_fmt = f"{total_commits:,}".replace(",", " ")
     files_fmt = f"{total_files:,}".replace(",", " ")
+    detected_rows = [svc for svc in DEPLOYED_SERVICES if service_counts.get(svc[0], 0) > 0]
 
     lines = [
-        f"> Actualizado automáticamente por GitHub Actions ({today} UTC · ventana {WINDOW_DAYS} días · incluye repos privados, sin exponer nombres).",
+        f"> Actualizado automáticamente por GitHub Actions ({today} UTC · {argocd_apps} apps ArgoCD · {len(detected_rows)} servicios desplegados detectados · {commits_fmt} commits en {active_repos} repos activos últimos {WINDOW_DAYS} días, privados incluidos sin exponer nombres).",
+        "",
+        "### Servicios desplegados (detectados en GitOps y código)",
+        "",
+        "| Capa | Servicio (ficha técnica) | Qué resuelve en operación | Artefactos |",
+        "|---|---|---|---:|",
+    ]
+    for name, slug, layer, summary, _tokens in detected_rows:
+        cnt = service_counts[name]
+        lines.append(f"| {layer} | [{name}]({SERVICE_BASE_URL}/{slug}/) | {summary} | {cnt} |")
+
+    lines.extend([
+        "",
+        f"### Actividad y tecnologías reales (últimos {WINDOW_DAYS} días)",
         "",
         "```text",
         f"Por área técnica ({commits_fmt} commits)",
@@ -201,7 +266,7 @@ def build_block(area_commits: dict[str, int], tech_counts: dict[str, int], today
         f"Por tecnología real ({files_fmt} archivos fuente en repos activos)",
         *render_bars(tech_counts, total_files),
         "```",
-    ]
+    ])
     return "\n".join(lines)
 
 
@@ -211,14 +276,16 @@ def update_readme_content(
     owner: str = "",
     getter: Callable[[str, str], Any] = gh_get,
     now: dt.datetime | None = None,
-) -> tuple[int, int, int]:
-    """Recalcula áreas y tecnologías reales desde árboles git y reemplaza el bloque STATS."""
+) -> tuple[int, int, int, int]:
+    """Recalcula servicios desplegados, áreas y tecnologías reales y reemplaza el bloque STATS."""
     ref_now = now or dt.datetime.now(dt.UTC)
     since_iso = (ref_now - dt.timedelta(days=WINDOW_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     owner_lower = owner.strip().lower()
 
     area_commits: dict[str, int] = {}
     tech_counts: dict[str, int] = {}
+    service_counts: dict[str, int] = {}
+    argocd_apps = 0
     active_repos = 0
 
     for repo in list_owner_repos(token, getter=getter):
@@ -236,19 +303,27 @@ def update_readme_content(
             continue
 
         active_repos += 1
+        topics = [str(t) for t in (repo.get("topics") or [])]
+        is_docs_repo = "area-docs" in {t.lower() for t in topics}
         default_branch = str(repo.get("default_branch") or "main")
+
         repo_techs: dict[str, int] = {}
         for rel_path in list_tree_paths(full_name, default_branch, token, getter=getter):
             tech = classify_path(rel_path)
             if tech:
                 repo_techs[tech] = repo_techs.get(tech, 0) + 1
                 tech_counts[tech] = tech_counts.get(tech, 0) + 1
+            if not is_docs_repo and is_ops_or_code_path(rel_path):
+                low = rel_path.lower()
+                if "apps/" in low and low.endswith("-app.yaml"):
+                    argocd_apps += 1
+                detect_services(rel_path, service_counts)
 
-        topics = [str(t) for t in (repo.get("topics") or [])]
         area = classify_area(topics, repo_techs)
         area_commits[area] = area_commits.get(area, 0) + commits
 
-    block = build_block(area_commits, tech_counts, ref_now.strftime("%Y-%m-%d"))
+    detected_services = sum(1 for s in DEPLOYED_SERVICES if service_counts.get(s[0], 0) > 0)
+    block = build_block(area_commits, tech_counts, service_counts, argocd_apps, active_repos, ref_now.strftime("%Y-%m-%d"))
     text = readme_path.read_text(encoding="utf-8")
     pattern = re.compile(rf"{re.escape(START_MARK)}.*?{re.escape(END_MARK)}", re.DOTALL)
     if not pattern.search(text):
@@ -256,7 +331,7 @@ def update_readme_content(
 
     updated = pattern.sub(f"{START_MARK}\n{block}\n{END_MARK}", text, count=1)
     readme_path.write_text(updated, encoding="utf-8")
-    return sum(area_commits.values()), sum(tech_counts.values()), active_repos
+    return sum(area_commits.values()), sum(tech_counts.values()), detected_services, active_repos
 
 
 def main() -> int:
@@ -266,8 +341,8 @@ def main() -> int:
         print("Falta la variable PROFILE_STATS_TOKEN.", file=sys.stderr)
         return 1
 
-    total_commits, total_files, active_repos = update_readme_content(pathlib.Path("README.md"), token, owner=owner)
-    print(f"OK: {total_commits} commits y {total_files} archivos en {active_repos} repos activos.")
+    commits, files, services, repos = update_readme_content(pathlib.Path("README.md"), token, owner=owner)
+    print(f"OK: {commits} commits, {files} archivos y {services} servicios en {repos} repos activos.")
     return 0
 
 
