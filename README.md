@@ -11,17 +11,44 @@ I design and operate reproducible data platforms on Kubernetes: declarative prov
 ## Deployed Architecture
 
 ```mermaid
-flowchart LR
-  Edge["Cloudflare Tunnel & Access · Authentik SSO/MFA"] --> Cluster["Kubernetes (k3s) · ArgoCD GitOps · HashiCorp Vault"]
-  Cluster --> Lake["Rook-Ceph (S3 IAM/STS) · Apache Iceberg · Project Nessie"]
-  Lake --> Compute["Apache Spark Connect · Trino · dbt & Great Expectations"]
-  Compute --> Flow["Redpanda · Apache Airflow · Apache Superset · MLflow & MLServer"]
-  Cluster --> Gov["OpenMetadata · Jenkins CI/CD · Prometheus & Grafana"]
+flowchart TD
+  subgraph Delivery["CI/CD & GitOps Delivery"]
+    GH["GitHub (Source Code & GitOps Manifests)"]
+    CI["Jenkins CI/CD (Lint, SAST, Trivy, E2E) & GitHub Actions"]
+    Argo["ArgoCD (GitOps App-of-Apps)"]
+    GH --> CI
+    GH --> Argo
+  end
+
+  subgraph Edge["Zero-Trust Ingress"]
+    CF["Cloudflare Tunnel & Access · Authentik SSO/MFA"]
+  end
+
+  subgraph DockerHost["Docker Server (Isolated from k3s)"]
+    Reg["Private Container Registry (Digest-Pinned Images)"]
+    Web["Web & API Apps (Django, Next.js, Traefik, Static Portfolio)"]
+  end
+
+  subgraph K8s["Kubernetes (k3s · 3 Nodes on Proxmox + Terraform)"]
+    Core["Workloads & Isolated Sandboxes · HashiCorp Vault"]
+    Lake["Rook-Ceph (S3 IAM/STS) · Apache Iceberg · Project Nessie"]
+    Engines["Spark Connect · Trino · Redpanda · Airflow · Superset · MLflow"]
+    Gov["OpenMetadata · Prometheus & Grafana"]
+    Core --> Lake --> Engines
+    Core --> Gov
+  end
+
+  CI -->|"push scanned images"| Reg
+  CI -->|"deploy & run E2E"| Web
+  Reg -->|"pull images"| Core
+  Argo -->|"reconcile manifests"| Core
+  CF -->|"HTTPS tunnel (no open ports)"| Web
+  CF -->|"OIDC/MFA protected"| Core
 ```
 
 ## What I Build & Operate
 
-- **Kubernetes Data Platform (GitOps):** 3-node k3s cluster on Proxmox provisioned with Terraform and reconciled via ArgoCD (app-of-apps), distributed S3 storage on Rook-Ceph (IAM, STS, encryption, and Object Lock), HashiCorp Vault secrets management, Authentik OIDC/MFA identity, Jenkins CI/CD pipelines, and Prometheus/Grafana observability.
+- **Kubernetes Data Platform, CI/CD & Docker Server:** end-to-end delivery from GitHub through Jenkins CI/CD pipelines (lint, SAST, Trivy scans, and black-box E2E tests) pushing digest-pinned images to a private Docker Server registry (also hosting isolated web/API runtimes) and ArgoCD GitOps (app-of-apps) reconciling a 3-node Proxmox + Terraform k3s cluster, Rook-Ceph S3 (IAM, STS, encryption, Object Lock), HashiCorp Vault, Authentik OIDC/MFA, and Prometheus/Grafana observability.
 - **mk-learning** *(private codebase · [architecture & technical deep dive](https://blog.tatocraxz.com/projects/mk-learning/))*: hands-on data engineering lab on Kubernetes with per-student isolated namespaces, custom in-cluster reconciler (quotas, NetworkPolicies, and PodSecurity), ephemeral Spark Connect executors, isolated Project Nessie branches over Apache Iceberg, on-demand Trino with query auditing and column-level lineage to OpenMetadata, and automated grading against expected outcomes (`PySpark`, `dbt`, `Great Expectations`, `Trino`).
 - **Education:** B.Eng. in Software Engineering (ESPOCH) and M.Sc. candidate in Big Data & Data Science (VIU, Spain).
 
