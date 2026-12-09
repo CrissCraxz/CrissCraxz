@@ -93,5 +93,6 @@ flowchart LR
 ---
 
 ## Repositories & Code
+
 Production platforms—including `mk-learning` (deployed in closed beta at **[learning.tatocraxz.com](https://learning.tatocraxz.com)**)—along with GitOps infrastructure, CI/CD pipelines, black-box E2E suites, and hardened container images are proprietary and maintained in private repositories. The deployed service inventory above is generated automatically from active repositories; architecture diagrams, design decisions, and operational write-ups are published at **[blog.tatocraxz.com](https://blog.tatocraxz.com)**.
 
