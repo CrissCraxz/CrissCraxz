@@ -27,7 +27,8 @@ flowchart LR
     Data["k3s Data Worker (VM): Rook-Ceph S3 · Lakehouse"]
     DockerSrv -->|"images"| Data
   end
-  CP -.->|"k3s cluster"| GPU -.->|"k3s cluster"| Data
+  CP -.->|"k3s cluster"| GPU
+  CP -.->|"k3s cluster"| Data
 ```
 
 ### 2. CI/CD, Docker Server Registry & ArgoCD GitOps
@@ -55,16 +56,17 @@ flowchart LR
 
 ## What I Build & Operate
 
-- **Kubernetes Data Platform, CI/CD & Docker Server:** end-to-end delivery from GitHub through Jenkins CI/CD pipelines (lint, SAST, Trivy scans, and black-box E2E tests) pushing digest-pinned images to a private Docker Server registry (also hosting isolated web/API runtimes) and ArgoCD GitOps (app-of-apps) reconciling a 3-node Proxmox + Terraform k3s cluster, Rook-Ceph S3 (IAM, STS, encryption, Object Lock), HashiCorp Vault, Authentik OIDC/MFA, and Prometheus/Grafana observability.
-- **mk-learning** *(private codebase · [architecture & technical deep dive](https://blog.tatocraxz.com/projects/mk-learning/))*: hands-on data engineering lab on Kubernetes with per-student isolated namespaces, custom in-cluster reconciler (quotas, NetworkPolicies, and PodSecurity), ephemeral Spark Connect executors, isolated Project Nessie branches over Apache Iceberg, on-demand Trino with query auditing and column-level lineage to OpenMetadata, and automated grading against expected outcomes (`PySpark`, `dbt`, `Great Expectations`, `Trino`).
+- **Kubernetes Data Platform, CI/CD & Docker Server:** end-to-end delivery from GitHub through Jenkins CI/CD pipelines (lint, SAST, Trivy scans, and black-box E2E tests) pushing digest-pinned images to a private Docker Server registry (also hosting isolated web/API runtimes) and ArgoCD GitOps (app-of-apps) reconciling a 3-node Proxmox + Terraform k3s cluster (VMs for Control-Plane and Data isolation; LXC for the GPU worker), Rook-Ceph S3 (IAM, STS, encryption, Object Lock), HashiCorp Vault, Authentik OIDC/MFA, and Prometheus/Grafana observability.
+- **mk-learning** *(private codebase · [architecture & technical deep dive](https://blog.tatocraxz.com/projects/mk-learning/))*: multi-tenant hands-on data engineering platform on Kubernetes implementing per-student namespace isolation (custom in-cluster reconciler, ResourceQuotas, NetworkPolicies, and PodSecurity), Write-Audit-Publish over Apache Iceberg and Project Nessie branches, ephemeral Spark Connect executors, a federated analytical/semantic SQL layer on Trino with query auditing and column-level lineage to OpenMetadata, and automated outcome validation (`PySpark`, `dbt`, `Great Expectations`, `Trino`).
+- **Cloud Portability:** built on portable open-source and CNCF standards (Kubernetes, Terraform, S3 IAM/STS, OIDC, Iceberg, Trino, Prometheus) that map directly to managed AWS (EKS, S3, Glue/Athena), Azure (AKS, ADLS, Fabric), or GCP (GKE, GCS, BigQuery/Dataproc) environments.
 - **Education:** B.Eng. in Software Engineering (ESPOCH) and M.Sc. candidate in Big Data & Data Science (VIU, Spain).
 
 ---
 
-## Deployed Platform & Verified Activity
+## Deployed Platform
 
 <!-- STATS:START -->
-> Automatically updated by GitHub Actions (2026-12-08 UTC · 35 ArgoCD apps · 16 deployed services detected · 2,440 commits across 15 active repos in the last 90 days, private included with no repo names exposed).
+> Automatically updated by GitHub Actions (2026-12-08 UTC · 35 ArgoCD apps · 16 deployed services detected across active repositories, private included with no repo names exposed).
 
 ### Deployed Services (detected from GitOps manifests & source trees)
 
@@ -86,29 +88,10 @@ flowchart LR
 | MLOps | [MLflow & MLServer](https://blog.tatocraxz.com/services/mlflow-mlserver/) | Model registry on Ceph S3 and REST inference serving | 9 |
 | CI/CD | [Jenkins & CI/CD](https://blog.tatocraxz.com/services/jenkins-cicd/) | Pipelines as code (lint, SAST, Trivy scans, and E2E suites) | 13 |
 | Observability | [Prometheus & Grafana](https://blog.tatocraxz.com/services/prometheus-grafana/) | Cluster metrics, dashboards, and promtool-validated alerts | 21 |
-
-### Activity & Real Technology Stack (last 90 days)
-
-```text
-By technical area (2,440 commits)
-Data Platforms, Lakehouse & APIs         █████████████░░░░░░░   62.5 %  (1,526)
-Kubernetes, GitOps & Observability       █████░░░░░░░░░░░░░░░   26.1 %  (638)
-Portfolio, Diagrams & Documentation      ██░░░░░░░░░░░░░░░░░░    8.3 %  (202)
-CI/CD & End-to-End Testing               █░░░░░░░░░░░░░░░░░░░    3.0 %  (74)
-
-By real technology (1,377 source files across active repos)
-Python (Spark / Django / Ops)            ███████████░░░░░░░░░   56.4 %  (777)
-TypeScript / Next.js                     █████░░░░░░░░░░░░░░░   26.0 %  (358)
-Kubernetes / GitOps (YAML)               ███░░░░░░░░░░░░░░░░░   13.1 %  (180)
-Bash / Shell                             █░░░░░░░░░░░░░░░░░░░    1.9 %  (26)
-Docker                                   █░░░░░░░░░░░░░░░░░░░    1.3 %  (18)
-CI/CD (Jenkins / Actions)                █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
-Observability (Grafana/Prom)             █░░░░░░░░░░░░░░░░░░░    0.7 %  (9)
-```
 <!-- STATS:END -->
 
 ---
 
 ## Repositories & Code
 
-Most of my active engineering work lives in private repositories (GitOps infrastructure, CI/CD pipelines, black-box E2E suites, and `mk-learning`). The service inventory and 90-day activity metrics above are computed automatically from active repositories; architecture diagrams and detailed operational write-ups are published at **[blog.tatocraxz.com](https://blog.tatocraxz.com)**.
+Production platforms (`mk-learning`), GitOps infrastructure, CI/CD pipelines, black-box E2E suites, and hardened container images are proprietary and maintained in private repositories. The deployed service inventory above is generated automatically from active repositories; architecture diagrams, design decisions, and operational write-ups are published at **[blog.tatocraxz.com](https://blog.tatocraxz.com)**.
