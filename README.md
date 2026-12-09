@@ -66,28 +66,28 @@ flowchart LR
 ## Deployed Platform
 
 <!-- STATS:START -->
-> Automatically updated by GitHub Actions (2026-12-08 UTC · 35 ArgoCD apps · 16 deployed services detected across active repositories, private included with no repo names exposed).
+> Automatically updated by GitHub Actions (2026-12-08 UTC · 35 ArgoCD apps · 16 deployed services detected from GitOps manifests and active repositories, private included with no repo names exposed).
 
 ### Deployed Services (detected from GitOps manifests & source trees)
 
-| Layer | Service (technical write-up) | Operational role | Artifacts |
-|---|---|---|---:|
-| Infra & GitOps | [Kubernetes (k3s)](https://blog.tatocraxz.com/services/kubernetes-k3s/) | 3-node cluster, ResourceQuotas, NetworkPolicies, and PodSecurity | 35 |
-| Infra & GitOps | [ArgoCD (GitOps)](https://blog.tatocraxz.com/services/argocd-gitops/) | Declarative app-of-apps deployment and self-healing sync | 41 |
-| Storage | [Rook-Ceph (S3)](https://blog.tatocraxz.com/services/ceph-rook/) | Distributed S3 with IAM, STS, encryption, and Object Lock | 18 |
-| Security | [HashiCorp Vault](https://blog.tatocraxz.com/services/vault/) | Dynamic secrets and Ceph encryption (zero secrets in Git) | 15 |
-| Security | [Authentik (SSO/MFA)](https://blog.tatocraxz.com/services/authentik-sso/) | OIDC identity, MFA, and blueprints as code | 26 |
-| Security | [Cloudflare Tunnel/Access](https://blog.tatocraxz.com/services/cloudflare/) | Zero open router ports, Access policies, and WAF | 5 |
-| Lakehouse | [Apache Spark / Connect](https://blog.tatocraxz.com/services/apache-spark/) | Distributed processing with ephemeral executors on k3s | 9 |
-| Lakehouse | [Apache Iceberg & Nessie](https://blog.tatocraxz.com/services/project-nessie/) | ACID tables and Git-like branching catalog with CEL rules | 17 |
-| Lakehouse | [Trino](https://blog.tatocraxz.com/services/trino/) | Federated SQL engine with query audit and column-level lineage | 14 |
-| BI & Analytics | [Apache Superset](https://blog.tatocraxz.com/services/superset/) | Gold-layer business dashboards over Trino + SSO | 8 |
-| Streaming | [Redpanda (Kafka)](https://blog.tatocraxz.com/services/redpanda-streaming/) | Kafka-compatible real-time event ingestion | 10 |
-| Orchestration | [Apache Airflow](https://blog.tatocraxz.com/services/apache-airflow/) | KubernetesExecutor DAGs with one isolated pod per task | 6 |
-| Governance | [OpenMetadata](https://blog.tatocraxz.com/services/openmetadata/) | Data catalog, PII tags, and automated column-level lineage | 16 |
-| MLOps | [MLflow & MLServer](https://blog.tatocraxz.com/services/mlflow-mlserver/) | Model registry on Ceph S3 and REST inference serving | 9 |
-| CI/CD | [Jenkins & CI/CD](https://blog.tatocraxz.com/services/jenkins-cicd/) | Pipelines as code (lint, SAST, Trivy scans, and E2E suites) | 13 |
-| Observability | [Prometheus & Grafana](https://blog.tatocraxz.com/services/prometheus-grafana/) | Cluster metrics, dashboards, and promtool-validated alerts | 21 |
+| Layer | Service (technical write-up) | Operational role |
+|---|---|---|
+| Infra & GitOps | [Kubernetes (k3s)](https://blog.tatocraxz.com/services/kubernetes-k3s/) | 3-node cluster, ResourceQuotas, NetworkPolicies, and PodSecurity |
+| Infra & GitOps | [ArgoCD (GitOps)](https://blog.tatocraxz.com/services/argocd-gitops/) | Declarative app-of-apps deployment and self-healing sync |
+| Storage | [Rook-Ceph (S3)](https://blog.tatocraxz.com/services/ceph-rook/) | Distributed S3 with IAM, STS, encryption, and Object Lock |
+| Security | [HashiCorp Vault](https://blog.tatocraxz.com/services/vault/) | Dynamic secrets and Ceph encryption (zero secrets in Git) |
+| Security | [Authentik (SSO/MFA)](https://blog.tatocraxz.com/services/authentik-sso/) | OIDC identity, MFA, and blueprints as code |
+| Security | [Cloudflare Tunnel/Access](https://blog.tatocraxz.com/services/cloudflare/) | Zero open router ports, Access policies, and WAF |
+| Lakehouse | [Apache Spark / Connect](https://blog.tatocraxz.com/services/apache-spark/) | Distributed processing with ephemeral executors on k3s |
+| Lakehouse | [Apache Iceberg & Nessie](https://blog.tatocraxz.com/services/project-nessie/) | ACID tables and Git-like branching catalog with CEL rules |
+| Lakehouse | [Trino](https://blog.tatocraxz.com/services/trino/) | Federated SQL engine with query audit and column-level lineage |
+| BI & Analytics | [Apache Superset](https://blog.tatocraxz.com/services/superset/) | Gold-layer business dashboards over Trino + SSO |
+| Streaming | [Redpanda (Kafka)](https://blog.tatocraxz.com/services/redpanda-streaming/) | Kafka-compatible real-time event ingestion |
+| Orchestration | [Apache Airflow](https://blog.tatocraxz.com/services/apache-airflow/) | KubernetesExecutor DAGs with one isolated pod per task |
+| Governance | [OpenMetadata](https://blog.tatocraxz.com/services/openmetadata/) | Data catalog, PII tags, and automated column-level lineage |
+| MLOps | [MLflow & MLServer](https://blog.tatocraxz.com/services/mlflow-mlserver/) | Model registry on Ceph S3 and REST inference serving |
+| CI/CD | [Jenkins & CI/CD](https://blog.tatocraxz.com/services/jenkins-cicd/) | Pipelines as code (lint, SAST, Trivy scans, and E2E suites) |
+| Observability | [Prometheus & Grafana](https://blog.tatocraxz.com/services/prometheus-grafana/) | Cluster metrics, dashboards, and promtool-validated alerts |
 <!-- STATS:END -->
 
 ---

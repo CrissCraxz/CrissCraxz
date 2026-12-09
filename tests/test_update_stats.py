@@ -92,6 +92,8 @@ class UpdateStatsTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertIn("9 ArgoCD apps", first)
         self.assertIn("17 deployed services detected", first)
+        self.assertIn("| Layer | Service (technical write-up) | Operational role |", first)
+        self.assertNotIn("| Artifacts |", first)
         self.assertIn("https://blog.tatocraxz.com/services/kubernetes-k3s/", first)
         self.assertIn("https://blog.tatocraxz.com/services/ceph-rook/", first)
         self.assertNotIn("commits", first)
