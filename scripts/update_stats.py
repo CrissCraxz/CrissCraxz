@@ -137,9 +137,9 @@ def build_block(
     detected_rows = [svc for svc in DEPLOYED_SERVICES if service_counts.get(svc[0], 0) > 0]
 
     lines = [
-        f"> Automatically updated by GitHub Actions ({today} UTC · {argocd_apps} ArgoCD apps · {len(detected_rows)} deployed services detected from GitOps manifests and active repositories, private included with no repo names exposed).",
+        f"> Automatically updated by GitHub Actions ({today} UTC · {argocd_apps} ArgoCD Application manifests · {len(detected_rows)} platform services mapped from GitOps manifests and active repositories, private included with no repo names exposed).",
         "",
-        "### Deployed Services (detected from GitOps manifests & source trees)",
+        "### Platform Services (mapped from GitOps manifests & source trees)",
         "",
         "| Layer | Service (technical write-up) | Operational role |",
         "|---|---|---|",

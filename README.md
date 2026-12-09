@@ -1,6 +1,6 @@
 # Christian Garcés
 
-**DevOps · Data Engineering & Data Architecture**
+**DevOps & Data Platform Engineer · Data Engineering**
 
 I design and operate reproducible data platforms on Kubernetes: declarative provisioning, GitOps, least-privilege distributed S3 storage, security, observability, and end-to-end Lakehouse architectures.
 
@@ -36,7 +36,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   GH["GitHub: Source · GitOps · Actions"] -->|"CI trigger"| Jenkins["Jenkins CI/CD: Lint · SAST · Trivy · E2E"]
-  GH -->|"GitOps"| Argo["ArgoCD: App-of-Apps (35 apps)"]
+  GH -->|"GitOps"| Argo["ArgoCD: App-of-Apps (1 root + 34 apps)"]
   Jenkins -->|"push scanned images"| Reg["Docker Server: Private Registry & Web"]
   Reg -->|"pull digest-pinned images"| K3s["Kubernetes (k3s): 3-Node Cluster"]
   Argo -->|"reconcile manifests"| K3s
