@@ -66,9 +66,9 @@ flowchart LR
 ## Deployed Platform
 
 <!-- STATS:START -->
-> Automatically updated by GitHub Actions (2026-12-09 UTC · 35 ArgoCD apps · 16 deployed services detected from GitOps manifests and active repositories, private included with no repo names exposed).
+> Automatically updated by GitHub Actions (2026-12-09 UTC · 35 ArgoCD Application manifests · 16 platform services mapped from GitOps manifests and active repositories, private included with no repo names exposed).
 
-### Deployed Services (detected from GitOps manifests & source trees)
+### Platform Services (mapped from GitOps manifests & source trees)
 
 | Layer | Service (technical write-up) | Operational role |
 |---|---|---|
